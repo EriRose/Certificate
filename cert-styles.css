@@ -1,0 +1,117 @@
+
+
+body {
+  background-image: url('cert.png');
+  background-size: 100%;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background-position: top center;
+}
+
+.awardee {
+  position: absolute;
+  text-transform: uppercase;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+.date {
+    position: absolute; 
+    bottom: 14%; 
+    right: 20%; 
+    margin: 0; 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    color: #24313a;
+}
+
+
+.print-button {
+  padding: 8px 10px;
+  margin: 20px;
+  background-color: #3c75ef;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.print-button:hover {
+transform: scale(1.05);
+box-shadow: 5px 5px 5px rgb(2, 5, 109);
+background-color: rgb(16, 172, 207);
+color: black;
+}
+
+
+@media print {
+  .print-button,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+ @page {
+    size: landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body {
+    background-image: url('cert.png') !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide print button */
+  .print-button,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+
+ /* Keep certificate text visible */
+  .awardee,
+  .date {
+    visibility: visible !important;
+    print-color-adjust: exact;
+  }
+}
+
+/* MOBILE SETTINGS */
+@media screen and (max-width: 768px) {
+  body {
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: top center;
+  }
+}
+
+
+/*
+@media screen and (max-width: 768px) {
+body {
+
+    background-size: 100%;
+    background-repeat: no-repeat;
+    margin: 0;
+    background-position: contain;
+        }
+
+}*?

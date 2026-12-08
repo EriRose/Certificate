@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-US">
+
+ <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="cert-styles.css">
+
+         <title>Certificate</title>
+
+<!--
+Erika Rosales
+TITLE !!!!!!!!!!!
+00/00/2026 !!!!!!!!!!!!
+-->       
+ </head>
+
+
+<body>
+
+
+    <main>
+        <h1 class="awardee"> </h1>
+        <p class ="date">  </p>
+    </main>
+
+    <button class="print-button" onclick="window.print()"> Print </button>
+
+    <script>
+         
+        const awardee = window.opener.awardee;
+        document.querySelector(".awardee").innerText = awardee;
+  
+
+        const today = new Date();
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const monthName = months[today.getMonth()];
+        const day = today.getDate();
+        const year = today.getFullYear();
+
+        let suffix = "th";
+        if (day === 1 || day === 21 || day === 31) {
+        suffix = "st";
+        } else if (day === 2 || day === 22) {
+        suffix = "nd";
+        } else if (day === 3 || day === 23) {
+        suffix = "rd";
+        }
+
+        const dateStr = monthName + " " + day + suffix + ", " + year;
+        document.querySelector(".date").innerText = dateStr;           
+        
+
+
+        async function printCertificate() {
+
+  // Wait for the page to finish loading
+  if (document.readyState !== 'complete') {
+    await new Promise(resolve => {
+      window.addEventListener('load', resolve, { once: true });
+    });
+  }
+
+  // Wait for certificate background image
+  const img = new Image();
+  img.src = 'cert.png';
+
+  try {
+    await img.decode();
+  } catch (error) {
+    console.error('Certificate image failed to load:', error);
+    return;
+
+      // Open print dialog
+  window.focus();
+  window.print();
+}}
+
+    </script>
+
+</body>
+
+</html> 
