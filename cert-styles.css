@@ -100,7 +100,7 @@ color: black;
   .awardee {
   position: absolute;
   text-transform: uppercase;
-  top: 15%;
+  top: 20%;
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
@@ -109,10 +109,10 @@ color: black;
 
 .date {
     position: absolute; 
-    bottom: 14%; 
+    bottom: 64%; 
     right: 20%; 
     margin: 0; 
-    font-size: 1.2rem; 
+    font-size: .75rem; 
     font-weight: bold; 
     color: #24313a;
 }
