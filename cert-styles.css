@@ -1,5 +1,3 @@
-
-
 body {
   background-image: url('cert.png');
   background-size: 100%;
@@ -29,7 +27,6 @@ body {
     color: #24313a;
 }
 
-
 .print-button {
   padding: 8px 10px;
   margin: 20px;
@@ -48,7 +45,7 @@ background-color: rgb(16, 172, 207);
 color: black;
 }
 
-
+/* Had help from ChatGPT*/
 @media print {
   .print-button,
   button,
@@ -78,15 +75,12 @@ color: black;
     print-color-adjust: exact !important;
   }
 
-  /* Hide print button */
   .print-button,
   button,
   .no-print {
     display: none !important;
   }
 
-
- /* Keep certificate text visible */
   .awardee,
   .date {
     visibility: visible !important;
@@ -94,24 +88,33 @@ color: black;
   }
 }
 
-/* MOBILE SETTINGS */
+
 @media screen and (max-width: 768px) {
   body {
     background-size: 100% auto;
     background-repeat: no-repeat;
+    margin: 0;
     background-position: top center;
   }
+
+  .awardee {
+  position: absolute;
+  text-transform: uppercase;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: 2rem;
 }
 
+.date {
+    position: absolute; 
+    bottom: 14%; 
+    right: 20%; 
+    margin: 0; 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    color: #24313a;
+}
 
-/*
-@media screen and (max-width: 768px) {
-body {
-
-    background-size: 100%;
-    background-repeat: no-repeat;
-    margin: 0;
-    background-position: contain;
-        }
-
-}*?
+}
