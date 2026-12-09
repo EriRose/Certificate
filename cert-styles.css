@@ -100,7 +100,7 @@ color: black;
   .awardee {
   position: absolute;
   text-transform: uppercase;
-  top: 25%;
+  top: 22%;
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
@@ -115,6 +115,20 @@ color: black;
     font-size: .75rem; 
     font-weight: bold; 
     color: #24313a;
+}
+
+}
+
+@media screen (orientation: landscape) {
+
+    .awardee {
+  position: absolute;
+  text-transform: uppercase;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: 2rem;
 }
 
 }
