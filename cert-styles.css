@@ -96,7 +96,7 @@ color: black;
     margin: 0;
     background-position: top center;
   }
-
+  
   .awardee {
   position: absolute;
   text-transform: uppercase;
@@ -116,32 +116,5 @@ color: black;
     font-weight: bold; 
     color: #24313a;
 }
-
 }
 
-@media screen and (max-width: 768px) and (orientation: landscape) {
-
-  html,
-  body {
-    min-height: 100%;
-    height: auto;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-
-  body {
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
- .awardee {
-  position: absolute;
-  text-transform: uppercase;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
-  font-size: 2rem;
-}
-
-}
