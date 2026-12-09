@@ -8,16 +8,10 @@
 
          <title>Certificate</title>
 
-<!--
-Erika Rosales
-TITLE !!!!!!!!!!!
-00/00/2026 !!!!!!!!!!!!
--->       
  </head>
 
 
 <body>
-
 
     <main>
         <h1 class="awardee"> </h1>
@@ -31,7 +25,7 @@ TITLE !!!!!!!!!!!
         const awardee = window.opener.awardee;
         document.querySelector(".awardee").innerText = awardee;
   
-
+        //date
         const today = new Date();
         const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         const monthName = months[today.getMonth()];
@@ -51,30 +45,27 @@ TITLE !!!!!!!!!!!
         document.querySelector(".date").innerText = dateStr;           
         
 
-
+        //print - had help from ChageGPT
         async function printCertificate() {
 
-  // Wait for the page to finish loading
-  if (document.readyState !== 'complete') {
-    await new Promise(resolve => {
-      window.addEventListener('load', resolve, { once: true });
-    });
-  }
+        if (document.readyState !== 'complete') {
+            await new Promise(resolve => {
+            window.addEventListener('load', resolve, { once: true });
+            });
+        }
 
-  // Wait for certificate background image
-  const img = new Image();
-  img.src = 'cert.png';
+        const img = new Image();
+        img.src = 'cert.png';
 
-  try {
-    await img.decode();
-  } catch (error) {
-    console.error('Certificate image failed to load:', error);
-    return;
+        try {
+            await img.decode();
+        } catch (error) {
+            console.error('Certificate image failed to load:', error);
+            return;
 
-      // Open print dialog
-  window.focus();
-  window.print();
-}}
+        window.focus();
+        window.print();
+        }}
 
     </script>
 
